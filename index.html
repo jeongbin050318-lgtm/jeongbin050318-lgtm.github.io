@@ -2,638 +2,1034 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jeongbin Lee | Computer Engineering Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEONGBIN LEE — Portfolio</title>
 
-<style>
-:root {
-  --bg: #080e1a;
-  --card: #111c2d;
-  --blue: #60a5fa;
-  --text: #f1f5f9;
-  --muted: #94a3b8;
-  --border: #26364d;
-}
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+    <style>
+        :root {
+            --black: #11120f;
+            --dark: #191a17;
+            --white: #e9e8e1;
+            --grey: #92938a;
+            --line: #41423b;
+            --lime: #c5ff00;
+            --mono: 'DM Mono', monospace;
+            --sans: 'Space Grotesk', sans-serif;
+            --display: 'Archivo Black', sans-serif;
+        }
 
-html { scroll-behavior: smooth; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Segoe UI', Arial, sans-serif;
-  line-height: 1.7;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-a { text-decoration: none; color: inherit; }
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: var(--sans);
+            overflow-x: hidden;
+        }
 
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(8,14,26,0.95);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  padding: 17px 9%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
-.logo {
-  font-size: 21px;
-  font-weight: 800;
-  color: var(--blue);
-}
+        /* HEADER */
 
-nav {
-  display: flex;
-  gap: 27px;
-}
+        header {
+            height: 76px;
+            padding: 0 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(17,18,15,0.95);
+            backdrop-filter: blur(12px);
+        }
 
-nav a {
-  color: var(--muted);
-  font-size: 14px;
-  transition: 0.2s;
-}
+        .logo {
+            font-family: var(--display);
+            font-size: 19px;
+            letter-spacing: -1px;
+        }
 
-nav a:hover { color: var(--blue); }
+        .logo span {
+            color: var(--lime);
+        }
 
-.container {
-  width: 82%;
-  max-width: 1150px;
-  margin: auto;
-}
+        nav {
+            display: flex;
+            gap: 32px;
+        }
 
-.hero {
-  min-height: 620px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-}
+        nav a {
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: var(--grey);
+            transition: .3s;
+        }
 
-.hero-label {
-  color: var(--blue);
-  font-size: 14px;
-  letter-spacing: 4px;
-  font-weight: 700;
-}
+        nav a:hover {
+            color: var(--lime);
+        }
 
-.hero h1 {
-  font-size: clamp(42px, 6vw, 72px);
-  line-height: 1.15;
-  margin: 22px 0;
-  letter-spacing: -2px;
-}
+        .header-number {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--grey);
+        }
 
-.hero h1 span { color: var(--blue); }
+        /* COMMON */
 
-.hero-desc {
-  color: var(--muted);
-  font-size: 18px;
-  max-width: 650px;
-}
+        section {
+            padding: 110px 8%;
+            border-bottom: 1px solid var(--line);
+        }
 
-.hero-buttons {
-  display: flex;
-  gap: 15px;
-  margin-top: 35px;
-  flex-wrap: wrap;
-}
+        .section-label {
+            font-family: var(--mono);
+            color: var(--lime);
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
 
-.btn {
-  padding: 12px 24px;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 14px;
-  transition: 0.2s;
-}
+        .section-title {
+            font-family: var(--display);
+            font-size: clamp(36px, 6vw, 75px);
+            letter-spacing: -3px;
+            line-height: 1.05;
+            margin-bottom: 55px;
+            text-transform: uppercase;
+        }
 
-.primary {
-  background: #2563eb;
-  color: white;
-}
+        .muted {
+            color: var(--grey);
+        }
 
-.primary:hover { background: #3b82f6; }
+        /* HERO */
 
-.secondary {
-  border: 1px solid var(--border);
-  color: var(--text);
-}
+        .hero {
+            min-height: 690px;
+            padding: 130px 8% 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
 
-.secondary:hover { border-color: var(--blue); }
+        .hero-top {
+            font-family: var(--mono);
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--lime);
+            margin-bottom: 35px;
+        }
 
-.section {
-  padding: 95px 0;
-  border-top: 1px solid var(--border);
-}
+        .hero h1 {
+            font-family: var(--display);
+            font-size: clamp(65px, 12vw, 155px);
+            line-height: .88;
+            letter-spacing: -8px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 2;
+        }
 
-.section-label {
-  color: var(--blue);
-  font-size: 13px;
-  letter-spacing: 3px;
-  font-weight: bold;
-}
+        .hero h1 .outline {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--white);
+        }
 
-.section-title {
-  font-size: 34px;
-  margin: 10px 0 35px;
-}
+        .hero-description {
+            margin-top: 45px;
+            max-width: 450px;
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--grey);
+        }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 25px;
-}
+        .hero-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-top: 65px;
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--grey);
+            letter-spacing: 1px;
+        }
 
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  padding: 30px;
-  border-radius: 12px;
-}
+        .hero-mark {
+            position: absolute;
+            right: 9%;
+            top: 22%;
+            width: 280px;
+            height: 280px;
+            border: 1px solid #45463e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--lime);
+            font-family: var(--display);
+            font-size: 100px;
+            opacity: .45;
+            transform: rotate(-15deg);
+        }
 
-.card h3 {
-  font-size: 20px;
-  margin-bottom: 14px;
-  color: var(--blue);
-}
+        /* ABOUT */
 
-.card p { color: var(--muted); }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 100px;
+        }
 
-.info-list {
-  list-style: none;
-}
+        .about-heading {
+            font-family: var(--display);
+            font-size: 40px;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
 
-.info-list li {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
-  color: var(--muted);
-}
+        .about-text {
+            font-size: 15px;
+            line-height: 2;
+            color: var(--grey);
+        }
 
-.info-list strong { color: white; }
+        .about-text p {
+            margin-bottom: 25px;
+        }
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
-}
+        .info-list {
+            margin-top: 35px;
+            border-top: 1px solid var(--line);
+        }
 
-.skill-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  padding: 27px;
-  border-radius: 12px;
-}
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--line);
+            font-family: var(--mono);
+            font-size: 11px;
+        }
 
-.skill-card .number {
-  color: var(--blue);
-  font-size: 13px;
-  font-weight: bold;
-}
+        .info-row span:first-child {
+            color: var(--grey);
+        }
 
-.skill-card h3 {
-  margin: 12px 0;
-  font-size: 20px;
-}
+        /* SKILLS */
 
-.skill-card p { color: var(--muted); font-size: 14px; }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-top: 1px solid var(--line);
+            border-left: 1px solid var(--line);
+        }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 17px;
-}
+        .skill-card {
+            min-height: 170px;
+            padding: 30px;
+            border-right: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            transition: .3s;
+        }
 
-.tag {
-  background: #1d3452;
-  color: #bfdbfe;
-  padding: 5px 12px;
-  border-radius: 5px;
-  font-size: 12px;
-}
+        .skill-card:hover {
+            background: var(--dark);
+        }
 
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 22px;
-}
+        .skill-number {
+            font-family: var(--mono);
+            color: var(--lime);
+            font-size: 11px;
+        }
 
-.project-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 30px;
-  transition: 0.25s;
-}
+        .skill-card h3 {
+            font-size: 22px;
+            margin: 28px 0 10px;
+        }
 
-.project-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--blue);
-}
+        .skill-card p {
+            font-size: 12px;
+            color: var(--grey);
+            line-height: 1.7;
+        }
 
-.project-number {
-  font-size: 32px;
-  font-weight: bold;
-  color: #31547d;
-}
+        /* COURSEWORK */
 
-.project-card h3 {
-  margin: 12px 0;
-  font-size: 21px;
-}
+        .course-list {
+            border-top: 1px solid var(--line);
+        }
 
-.project-card p {
-  color: var(--muted);
-  font-size: 14px;
-}
+        .course-item {
+            display: grid;
+            grid-template-columns: 70px 1fr 1.2fr;
+            gap: 25px;
+            align-items: center;
+            padding: 25px 10px;
+            border-bottom: 1px solid var(--line);
+            transition: .3s;
+        }
 
-.status {
-  display: inline-block;
-  margin-top: 18px;
-  color: #93c5fd;
-  background: #1e3a5f;
-  padding: 5px 11px;
-  font-size: 11px;
-  border-radius: 4px;
-}
+        .course-item:hover {
+            padding-left: 22px;
+            background: var(--dark);
+        }
 
-.timeline {
-  border-left: 2px solid #31547d;
-  margin-left: 8px;
-  padding-left: 30px;
-}
+        .course-index {
+            font-family: var(--mono);
+            color: var(--lime);
+            font-size: 12px;
+        }
 
-.timeline-item {
-  position: relative;
-  padding-bottom: 35px;
-}
+        .course-item h3 {
+            font-size: 19px;
+            font-weight: 500;
+        }
 
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  left: -37px;
-  top: 8px;
-  width: 12px;
-  height: 12px;
-  background: var(--blue);
-  border-radius: 50%;
-}
+        .course-item p {
+            font-size: 12px;
+            color: var(--grey);
+            line-height: 1.7;
+        }
 
-.timeline-item h3 { color: var(--blue); }
+        /* PROJECTS */
 
-.timeline-item p {
-  color: var(--muted);
-  margin-top: 7px;
-}
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
 
-.goal-card {
-  background: linear-gradient(120deg,#142c49,#101b2c);
-  border: 1px solid #31547d;
-  padding: 40px;
-  border-radius: 14px;
-}
+        .project-card {
+            min-height: 290px;
+            background: var(--dark);
+            border: 1px solid var(--line);
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: .3s;
+        }
 
-.goal-card h3 {
-  font-size: 25px;
-  margin-bottom: 15px;
-}
+        .project-card:hover {
+            border-color: var(--lime);
+            transform: translateY(-5px);
+        }
 
-.goal-card p { color: #b7c6d9; }
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--grey);
+        }
 
-.contact {
-  text-align: center;
-}
+        .project-card h3 {
+            font-family: var(--display);
+            font-size: 30px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
 
-.contact p {
-  color: var(--muted);
-  margin-bottom: 25px;
-}
+        .project-card p {
+            color: var(--grey);
+            font-size: 13px;
+            line-height: 1.8;
+        }
 
-footer {
-  text-align: center;
-  padding: 28px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 13px;
-}
+        .project-tag {
+            color: var(--lime);
+            font-family: var(--mono);
+            font-size: 10px;
+            margin-top: 20px;
+        }
 
-@media(max-width:800px) {
-  header { flex-direction: column; gap: 13px; }
-  nav { gap: 13px; flex-wrap: wrap; justify-content: center; }
-  nav a { font-size: 12px; }
-  .container { width: 88%; }
-  .about-grid, .skills-grid, .project-grid {
-    grid-template-columns: 1fr;
-  }
-  .hero { min-height: 530px; }
-  .section { padding: 70px 0; }
-}
-</style>
+        /* GOALS */
+
+        .goals {
+            background: var(--lime);
+            color: var(--black);
+            padding: 100px 8%;
+        }
+
+        .goals .section-label {
+            color: #414a00;
+        }
+
+        .goals h2 {
+            font-family: var(--display);
+            font-size: clamp(40px, 8vw, 100px);
+            line-height: .95;
+            letter-spacing: -4px;
+            max-width: 900px;
+            text-transform: uppercase;
+        }
+
+        .goals p {
+            max-width: 530px;
+            margin-top: 35px;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* CONTACT */
+
+        .contact-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 40px;
+        }
+
+        .contact-title {
+            font-family: var(--display);
+            font-size: clamp(45px, 9vw, 110px);
+            line-height: .9;
+            letter-spacing: -5px;
+        }
+
+        .contact-link {
+            display: inline-block;
+            margin-top: 35px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--lime);
+            color: var(--lime);
+            font-family: var(--mono);
+            font-size: 12px;
+        }
+
+        .contact-link:hover {
+            color: var(--white);
+            border-color: var(--white);
+        }
+
+        .contact-info {
+            font-family: var(--mono);
+            color: var(--grey);
+            font-size: 11px;
+            line-height: 2.5;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px 8%;
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--grey);
+        }
+
+        footer span {
+            color: var(--lime);
+        }
+
+        /* ANIMATION */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 0 5%;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 8px;
+            }
+
+            .header-number {
+                display: none;
+            }
+
+            section {
+                padding: 80px 6%;
+            }
+
+            .hero {
+                min-height: 600px;
+                padding: 100px 6%;
+            }
+
+            .hero h1 {
+                letter-spacing: -4px;
+            }
+
+            .hero-mark {
+                width: 150px;
+                height: 150px;
+                font-size: 55px;
+                right: 5%;
+                top: 15%;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .course-item {
+                grid-template-columns: 35px 1fr;
+                gap: 15px;
+            }
+
+            .course-item p {
+                grid-column: 2;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                flex-direction: column;
+                align-items: start;
+            }
+
+            .hero-bottom {
+                gap: 20px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            nav {
+                gap: 8px;
+            }
+
+            nav a {
+                font-size: 7px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header>
-  <a href="#home" class="logo">JB. PORTFOLIO</a>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Expertise</a>
-    <a href="#projects">Projects</a>
-    <a href="#journey">Journey</a>
-    <a href="#contact">Contact</a>
-  </nav>
+    <a href="#home" class="logo">JB<span>.</span></a>
+
+    <nav>
+        <a href="#about">ABOUT</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#coursework">COURSEWORK</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+
+    <div class="header-number">PORTFOLIO — 2026</div>
 </header>
 
+
+<!-- HERO -->
 <main>
 
-<div class="container">
-
 <section class="hero" id="home">
-  <p class="hero-label">COMPUTER ENGINEERING · HUFS</p>
 
-  <h1>
-    Hello, I'm<br>
-    <span>Jeongbin Lee.</span>
-  </h1>
-
-  <p class="hero-desc">
-    A Computer Engineering student passionate about
-    algorithms, artificial intelligence, and software development.
-    Building a strong foundation in computer science
-    through continuous learning and practical implementation.
-  </p>
-
-  <div class="hero-buttons">
-    <a href="#projects" class="btn primary">Explore Projects →</a>
-    <a href="#about" class="btn secondary">About Me</a>
-  </div>
-</section>
-
-
-<section class="section" id="about">
-  <p class="section-label">01 / ACADEMIC PROFILE</p>
-  <h2 class="section-title">Academic Background</h2>
-
-  <div class="about-grid">
-
-    <div class="card">
-      <h3>About Me</h3>
-      <p>
-        I am a second-year Computer Engineering student
-        at Hankuk University of Foreign Studies (HUFS).
-        My academic interests include algorithm design,
-        artificial intelligence, and software engineering.
-        <br><br>
-        I focus on understanding fundamental computer
-        science concepts and applying them to practical
-        programming challenges. My goal is to develop
-        strong analytical and problem-solving skills.
-      </p>
+    <div class="hero-top">
+        INDEPENDENT PORTFOLIO / COMPUTER ENGINEERING
     </div>
 
-    <div class="card">
-      <h3>Education</h3>
-      <ul class="info-list">
-        <li><strong>University:</strong> HUFS</li>
-        <li><strong>Department:</strong> Computer Engineering</li>
-        <li><strong>Academic Level:</strong> Undergraduate · Year 2</li>
-        <li><strong>Field:</strong> Computer Science & Engineering</li>
-        <li><strong>Location:</strong> South Korea</li>
-      </ul>
-    </div>
+    <div class="hero-mark">JB</div>
 
-  </div>
-</section>
+    <h1>
+        JEONGBIN<br>
+        <span class="outline">LEE.</span>
+    </h1>
 
-
-<section class="section" id="skills">
-  <p class="section-label">02 / TECHNICAL EXPERTISE</p>
-  <h2 class="section-title">Technical Skills</h2>
-
-  <div class="skills-grid">
-
-    <div class="skill-card">
-      <span class="number">01 — PROGRAMMING</span>
-      <h3>Programming</h3>
-      <p>
-        Developing programming fundamentals and
-        implementing problem-solving solutions.
-      </p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">Basic Programming</span>
-      </div>
-    </div>
-
-    <div class="skill-card">
-      <span class="number">02 — COMPUTER SCIENCE</span>
-      <h3>Core Concepts</h3>
-      <p>
-        Understanding computational logic,
-        algorithm efficiency, and mathematical foundations.
-      </p>
-      <div class="tags">
-        <span class="tag">Data Structures</span>
-        <span class="tag">Algorithms</span>
-        <span class="tag">Big-O Analysis</span>
-        <span class="tag">Discrete Mathematics</span>
-        <span class="tag">Linear Algebra</span>
-      </div>
-    </div>
-
-    <div class="skill-card">
-      <span class="number">03 — DEVELOPMENT TOOLS</span>
-      <h3>Tools & Platforms</h3>
-      <p>
-        Using development environments and version
-        control tools for academic programming work.
-      </p>
-      <div class="tags">
-        <span class="tag">Git</span>
-        <span class="tag">GitHub</span>
-        <span class="tag">Google Colab</span>
-        <span class="tag">HTML / CSS</span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-<section class="section" id="projects">
-  <p class="section-label">03 / SELECTED WORK</p>
-  <h2 class="section-title">Projects & Academic Work</h2>
-
-  <div class="project-grid">
-
-    <div class="project-card">
-      <div class="project-number">01</div>
-      <h3>MNIST Image Classification</h3>
-      <p>
-        Explored handwritten digit recognition using
-        the MNIST dataset. Studied image preprocessing,
-        classification concepts, and the fundamentals
-        of deep learning through Python-based coursework.
-      </p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">MNIST</span>
-        <span class="tag">Deep Learning</span>
-      </div>
-      <span class="status">Academic Coursework</span>
-    </div>
-
-    <div class="project-card">
-      <div class="project-number">02</div>
-      <h3>Algorithm Implementation</h3>
-      <p>
-        Studied and implemented fundamental sorting
-        algorithms, including insertion sort, quick sort,
-        merge sort, and heap sort. Analyzed computational
-        complexity and algorithm performance.
-      </p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">Sorting</span>
-        <span class="tag">Big-O</span>
-      </div>
-      <span class="status">Academic Coursework</span>
-    </div>
-
-    <div class="project-card">
-      <div class="project-number">03</div>
-      <h3>Dynamic Programming</h3>
-      <p>
-        Investigated optimization problems using
-        dynamic programming. Practiced recurrence
-        relations, state transitions, and efficient
-        problem-solving strategies.
-      </p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">Dynamic Programming</span>
-        <span class="tag">Algorithms</span>
-      </div>
-      <span class="status">Academic Coursework</span>
-    </div>
-
-    <div class="project-card">
-      <div class="project-number">04</div>
-      <h3>Personal Portfolio Website</h3>
-      <p>
-        Designed and deployed a personal portfolio
-        website using GitHub Pages. Applied HTML and CSS
-        to organize academic background, technical
-        interests, and project information.
-      </p>
-      <div class="tags">
-        <span class="tag">HTML</span>
-        <span class="tag">CSS</span>
-        <span class="tag">GitHub Pages</span>
-      </div>
-      <span class="status">Personal Project</span>
-    </div>
-
-  </div>
-</section>
-
-
-<section class="section" id="journey">
-  <p class="section-label">04 / DEVELOPMENT JOURNEY</p>
-  <h2 class="section-title">Learning Journey</h2>
-
-  <div class="card">
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <h3>Computer Science Foundations</h3>
-        <p>
-          Building a foundation in programming,
-          discrete mathematics, and computational thinking.
-        </p>
-      </div>
-
-      <div class="timeline-item">
-        <h3>Algorithms & Data Structures</h3>
-        <p>
-          Developing problem-solving abilities through
-          algorithm implementation, complexity analysis,
-          and optimization techniques.
-        </p>
-      </div>
-
-      <div class="timeline-item">
-        <h3>Artificial Intelligence</h3>
-        <p>
-          Exploring machine learning and deep learning
-          concepts through academic projects and
-          practical programming exercises.
-        </p>
-      </div>
-
-      <div class="timeline-item">
-        <h3>Future Development</h3>
-        <p>
-          Expanding technical expertise through
-          independent projects, advanced coursework,
-          and continuous exploration of emerging technologies.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="section">
-  <p class="section-label">05 / FUTURE VISION</p>
-  <h2 class="section-title">Future Goals</h2>
-
-  <div class="goal-card">
-    <h3>From Fundamentals to Innovation.</h3>
-    <p>
-      My long-term objective is to become a software
-      engineer with strong foundations in computer science
-      and the ability to solve complex technical problems.
-      <br><br>
-      I aim to deepen my knowledge of algorithms,
-      artificial intelligence, and software development
-      while building meaningful projects that demonstrate
-      both technical understanding and practical skills.
+    <p class="hero-description">
+        Computer Engineering Student at
+        Hankuk University of Foreign Studies.
+        Exploring programming, algorithms,
+        and emerging technologies through
+        continuous learning and experimentation.
     </p>
-  </div>
+
+    <div class="hero-bottom">
+        <span>SEOUL, SOUTH KOREA</span>
+        <span>CLASS OF 2025 — PRESENT</span>
+        <span>SCROLL TO EXPLORE ↓</span>
+    </div>
+
 </section>
 
 
-<section class="section contact" id="contact">
-  <p class="section-label">06 / GET IN TOUCH</p>
-  <h2 class="section-title">Let's Connect.</h2>
-  <p>
-    Thank you for visiting my personal portfolio.
-    Feel free to explore my GitHub profile.
-  </p>
-  <a class="btn primary"
-     href="https://github.com/jeongbin050318-lgtm"
-     target="_blank">
-    Visit My GitHub →
-  </a>
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="section-label">01 / PROFILE</div>
+
+    <div class="about-grid reveal">
+
+        <div>
+            <h2 class="about-heading">
+                THINK.<br>
+                BUILD.<br>
+                EXPLORE.
+            </h2>
+        </div>
+
+        <div class="about-text">
+
+            <p>
+                I am a second-year Computer Engineering
+                student at Hankuk University of Foreign Studies,
+                interested in the fundamental principles
+                and practical applications of computing.
+            </p>
+
+            <p>
+                My academic interests include programming,
+                data structures, algorithms, and computer
+                systems. I focus on developing logical
+                thinking and problem-solving abilities
+                through coursework and independent practice.
+            </p>
+
+            <p>
+                I aim to strengthen my technical foundation
+                and explore how software engineering and
+                emerging technologies can address
+                real-world challenges.
+            </p>
+
+            <div class="info-list">
+
+                <div class="info-row">
+                    <span>NAME</span>
+                    <span>JEONGBIN LEE</span>
+                </div>
+
+                <div class="info-row">
+                    <span>UNIVERSITY</span>
+                    <span>HUFS</span>
+                </div>
+
+                <div class="info-row">
+                    <span>MAJOR</span>
+                    <span>COMPUTER ENGINEERING</span>
+                </div>
+
+                <div class="info-row">
+                    <span>ACADEMIC YEAR</span>
+                    <span>SECOND YEAR</span>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
 </section>
 
-</div>
+
+<!-- SKILLS -->
+<section id="skills">
+
+    <div class="section-label">02 / TECHNICAL EXPERTISE</div>
+
+    <h2 class="section-title">TECHNICAL<br>SKILLS.</h2>
+
+    <div class="skills-grid reveal">
+
+        <div class="skill-card">
+            <div class="skill-number">01 / LANGUAGE</div>
+            <h3>Python</h3>
+            <p>
+                Programming fundamentals,
+                problem solving, and algorithm implementation.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-number">02 / WEB</div>
+            <h3>HTML & CSS</h3>
+            <p>
+                Web structure, responsive layouts,
+                and personal website development.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-number">03 / TOOLS</div>
+            <h3>Git & GitHub</h3>
+            <p>
+                Version control, repository management,
+                and GitHub Pages deployment.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-number">04 / COMPUTER SCIENCE</div>
+            <h3>Algorithms</h3>
+            <p>
+                Sorting, searching, recursion,
+                and dynamic programming concepts.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-number">05 / ANALYSIS</div>
+            <h3>Problem Solving</h3>
+            <p>
+                Logical reasoning, computational thinking,
+                and algorithmic problem analysis.
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-number">06 / DEVELOPMENT</div>
+            <h3>Software Design</h3>
+            <p>
+                Understanding program structure,
+                code organization, and development workflows.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COURSEWORK -->
+<section id="coursework">
+
+    <div class="section-label">03 / ACADEMIC BACKGROUND</div>
+
+    <h2 class="section-title">SELECTED<br>COURSEWORK.</h2>
+
+    <div class="course-list reveal">
+
+        <div class="course-item">
+            <div class="course-index">01</div>
+            <h3>Discrete Mathematics</h3>
+            <p>
+                Logic, set theory, relations,
+                graph theory, combinatorics, and mathematical reasoning.
+            </p>
+        </div>
+
+        <div class="course-item">
+            <div class="course-index">02</div>
+            <h3>Data Structures</h3>
+            <p>
+                Arrays, linked lists, stacks, queues,
+                trees, graphs, and hash tables.
+            </p>
+        </div>
+
+        <div class="course-item">
+            <div class="course-index">03</div>
+            <h3>Algorithms</h3>
+            <p>
+                Sorting, searching, recursion,
+                divide and conquer, and dynamic programming.
+            </p>
+        </div>
+
+        <div class="course-item">
+            <div class="course-index">04</div>
+            <h3>Programming Fundamentals</h3>
+            <p>
+                Programming logic, fundamental syntax,
+                functions, and computational problem solving.
+            </p>
+        </div>
+
+        <div class="course-item">
+            <div class="course-index">05</div>
+            <h3>Object-Oriented Programming</h3>
+            <p>
+                Classes, objects, encapsulation,
+                inheritance, and object-oriented design.
+            </p>
+        </div>
+
+        <div class="course-item">
+            <div class="course-index">06</div>
+            <h3>Linear Algebra</h3>
+            <p>
+                Vectors, matrices, linear transformations,
+                and systems of linear equations.
+            </p>
+        </div>
+
+        <div class="course-item">
+            <div class="course-index">07</div>
+            <h3>Computer Architecture</h3>
+            <p>
+                CPU organization, memory hierarchy,
+                and instruction execution.
+            </p>
+        </div>
+
+        <div class="course-item">
+            <div class="course-index">08</div>
+            <h3>Database Systems</h3>
+            <p>
+                Relational databases, SQL,
+                data organization, and database design.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+<section id="projects">
+
+    <div class="section-label">04 / SELECTED WORK</div>
+
+    <h2 class="section-title">PROJECTS &<br>EXPLORATION.</h2>
+
+    <div class="projects-grid reveal">
+
+        <div class="project-card">
+
+            <div class="project-top">
+                <span>PROJECT 001</span>
+                <span>ACADEMIC</span>
+            </div>
+
+            <div>
+                <h3>Algorithm<br>Analysis</h3>
+                <p>
+                    Exploring sorting algorithms,
+                    time complexity, recursion,
+                    and dynamic programming through
+                    programming assignments.
+                </p>
+                <div class="project-tag">
+                    PYTHON / ALGORITHMS / PROBLEM SOLVING
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="project-top">
+                <span>PROJECT 002</span>
+                <span>WEB DEVELOPMENT</span>
+            </div>
+
+            <div>
+                <h3>Personal<br>Portfolio</h3>
+                <p>
+                    Designing and developing a personal
+                    portfolio website using HTML and CSS,
+                    hosted through GitHub Pages.
+                </p>
+                <div class="project-tag">
+                    HTML / CSS / GITHUB PAGES
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="project-top">
+                <span>PROJECT 003</span>
+                <span>ACADEMIC STUDY</span>
+            </div>
+
+            <div>
+                <h3>Discrete<br>Mathematics</h3>
+                <p>
+                    Studying mathematical structures,
+                    logical reasoning, graph theory,
+                    and their applications in computer science.
+                </p>
+                <div class="project-tag">
+                    MATHEMATICS / LOGIC / THEORY
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="project-card">
+
+            <div class="project-top">
+                <span>PROJECT 004</span>
+                <span>CONTINUOUS LEARNING</span>
+            </div>
+
+            <div>
+                <h3>Technology<br>Research</h3>
+                <p>
+                    Exploring developments in artificial
+                    intelligence, semiconductor technology,
+                    and the future of computing.
+                </p>
+                <div class="project-tag">
+                    AI / TECHNOLOGY / RESEARCH
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CAREER GOALS -->
+<section class="goals">
+
+    <div class="section-label">05 / FUTURE DIRECTION</div>
+
+    <h2>
+        ENGINEERING<br>
+        THE FUTURE.
+    </h2>
+
+    <p>
+        My goal is to build a strong foundation
+        in computer science and continuously
+        develop the technical skills required
+        to solve complex problems.
+
+        I am particularly interested in software
+        development, artificial intelligence,
+        and the evolving relationship between
+        computing and modern technology.
+    </p>
+
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+
+    <div class="section-label">06 / GET IN TOUCH</div>
+
+    <div class="contact-grid">
+
+        <div>
+            <h2 class="contact-title">
+                LET'S<br>
+                CONNECT.
+            </h2>
+
+            <a class="contact-link"
+               href="https://github.com/jeongbin050318-lgtm"
+               target="_blank">
+                VISIT MY GITHUB ↗
+            </a>
+        </div>
+
+        <div class="contact-info">
+            JEONGBIN LEE<br>
+            COMPUTER ENGINEERING<br>
+            HANKUK UNIVERSITY OF FOREIGN STUDIES<br>
+            SOUTH KOREA
+        </div>
+
+    </div>
+
+</section>
+
 </main>
 
+
+<!-- FOOTER -->
 <footer>
-  © 2026 Jeongbin Lee · Computer Engineering Student · HUFS
+
+    <div>
+        © 2026 JEONGBIN LEE
+    </div>
+
+    <div>
+        DESIGNED & DEVELOPED BY <span>JB.</span>
+    </div>
+
+    <div>
+        END OF ARCHIVE — 001
+    </div>
+
 </footer>
+
+
+<!-- SCROLL ANIMATION -->
+<script>
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+
+        });
+
+    }, {
+        threshold: 0.12
+    });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+        observer.observe(element);
+    });
+
+</script>
 
 </body>
 </html>
