@@ -1,189 +1,638 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jeongbin Lee | Portfolio</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: #0b1120;
-      color: #e5e7eb;
-      font-family: Arial, sans-serif;
-      line-height: 1.7;
-    }
-    header {
-      position: sticky;
-      top: 0;
-      background: #111827;
-      padding: 18px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #263244;
-      z-index: 10;
-    }
-    header h2 { color: #60a5fa; }
-    nav a {
-      color: #d1d5db;
-      text-decoration: none;
-      margin-left: 22px;
-      font-size: 14px;
-    }
-    nav a:hover { color: #60a5fa; }
-    section { padding: 90px 10%; }
-    .hero {
-      min-height: 470px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .hero p { color: #60a5fa; }
-    h1 { font-size: 52px; margin: 10px 0; }
-    h2 { font-size: 30px; margin-bottom: 20px; }
-    .subtitle { color: #9ca3af; font-size: 19px; }
-    .button {
-      display: inline-block;
-      margin-top: 25px;
-      padding: 12px 24px;
-      background: #2563eb;
-      color: white;
-      border-radius: 6px;
-      text-decoration: none;
-      width: fit-content;
-    }
-    .content {
-      background: #111827;
-      border: 1px solid #263244;
-      border-radius: 12px;
-      padding: 25px;
-      margin-bottom: 18px;
-    }
-    .content h3 { color: #60a5fa; margin-bottom: 10px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
-    .tag {
-      background: #1e3a5f;
-      color: #bfdbfe;
-      padding: 8px 15px;
-      border-radius: 20px;
-      font-size: 14px;
-    }
-    .muted { color: #9ca3af; }
-    footer {
-      text-align: center;
-      padding: 30px;
-      border-top: 1px solid #263244;
-      color: #9ca3af;
-    }
-    @media(max-width: 650px) {
-      header { flex-direction: column; gap: 10px; }
-      nav a { margin: 0 7px; }
-      h1 { font-size: 38px; }
-      section { padding: 65px 7%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeongbin Lee | Computer Engineering Portfolio</title>
+
+<style>
+:root {
+  --bg: #080e1a;
+  --card: #111c2d;
+  --blue: #60a5fa;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #26364d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a { text-decoration: none; color: inherit; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,14,26,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 17px 9%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+nav {
+  display: flex;
+  gap: 27px;
+}
+
+nav a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+nav a:hover { color: var(--blue); }
+
+.container {
+  width: 82%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.hero {
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-label {
+  color: var(--blue);
+  font-size: 14px;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.15;
+  margin: 22px 0;
+  letter-spacing: -2px;
+}
+
+.hero h1 span { color: var(--blue); }
+
+.hero-desc {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 650px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.primary {
+  background: #2563eb;
+  color: white;
+}
+
+.primary:hover { background: #3b82f6; }
+
+.secondary {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.secondary:hover { border-color: var(--blue); }
+
+.section {
+  padding: 95px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-label {
+  color: var(--blue);
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.section-title {
+  font-size: 34px;
+  margin: 10px 0 35px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 25px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 14px;
+  color: var(--blue);
+}
+
+.card p { color: var(--muted); }
+
+.info-list {
+  list-style: none;
+}
+
+.info-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.info-list strong { color: white; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.skill-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 27px;
+  border-radius: 12px;
+}
+
+.skill-card .number {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.skill-card h3 {
+  margin: 12px 0;
+  font-size: 20px;
+}
+
+.skill-card p { color: var(--muted); font-size: 14px; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.tag {
+  background: #1d3452;
+  color: #bfdbfe;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+}
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 30px;
+  transition: 0.25s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--blue);
+}
+
+.project-number {
+  font-size: 32px;
+  font-weight: bold;
+  color: #31547d;
+}
+
+.project-card h3 {
+  margin: 12px 0;
+  font-size: 21px;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 18px;
+  color: #93c5fd;
+  background: #1e3a5f;
+  padding: 5px 11px;
+  font-size: 11px;
+  border-radius: 4px;
+}
+
+.timeline {
+  border-left: 2px solid #31547d;
+  margin-left: 8px;
+  padding-left: 30px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 35px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -37px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  background: var(--blue);
+  border-radius: 50%;
+}
+
+.timeline-item h3 { color: var(--blue); }
+
+.timeline-item p {
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.goal-card {
+  background: linear-gradient(120deg,#142c49,#101b2c);
+  border: 1px solid #31547d;
+  padding: 40px;
+  border-radius: 14px;
+}
+
+.goal-card h3 {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.goal-card p { color: #b7c6d9; }
+
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+footer {
+  text-align: center;
+  padding: 28px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width:800px) {
+  header { flex-direction: column; gap: 13px; }
+  nav { gap: 13px; flex-wrap: wrap; justify-content: center; }
+  nav a { font-size: 12px; }
+  .container { width: 88%; }
+  .about-grid, .skills-grid, .project-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero { min-height: 530px; }
+  .section { padding: 70px 0; }
+}
+</style>
 </head>
+
 <body>
 
 <header>
-  <h2>Jeongbin Lee</h2>
+  <a href="#home" class="logo">JB. PORTFOLIO</a>
   <nav>
     <a href="#about">About</a>
-    <a href="#skills">Skills</a>
+    <a href="#skills">Expertise</a>
     <a href="#projects">Projects</a>
+    <a href="#journey">Journey</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
-<section class="hero">
-  <p>COMPUTER ENGINEERING STUDENT</p>
-  <h1>Hello, I'm Jeongbin Lee.</h1>
-  <div class="subtitle">
-    Undergraduate Student at Hankuk University of Foreign Studies
-  </div>
-  <p class="muted" style="margin-top:18px;">
-    Interested in Artificial Intelligence, Algorithms, and Software Development.
+<main>
+
+<div class="container">
+
+<section class="hero" id="home">
+  <p class="hero-label">COMPUTER ENGINEERING · HUFS</p>
+
+  <h1>
+    Hello, I'm<br>
+    <span>Jeongbin Lee.</span>
+  </h1>
+
+  <p class="hero-desc">
+    A Computer Engineering student passionate about
+    algorithms, artificial intelligence, and software development.
+    Building a strong foundation in computer science
+    through continuous learning and practical implementation.
   </p>
-  <a class="button" href="#about">Explore My Portfolio</a>
-</section>
 
-<section id="about">
-  <h2>About Me</h2>
-  <div class="content">
-    <h3>Introduction</h3>
-    <p>
-      I am a second-year Computer Engineering student
-      at Hankuk University of Foreign Studies (HUFS).
-      I am interested in computer science, artificial intelligence,
-      and software engineering.
-    </p>
-    <p class="muted" style="margin-top:12px;">
-      I aim to strengthen my technical knowledge through
-      academic studies and practical programming projects.
-    </p>
+  <div class="hero-buttons">
+    <a href="#projects" class="btn primary">Explore Projects →</a>
+    <a href="#about" class="btn secondary">About Me</a>
   </div>
 </section>
 
-<section id="skills">
-  <h2>Technical Skills</h2>
-  <div class="content">
-    <h3>Programming & Development</h3>
-    <div class="tags">
-      <span class="tag">Python</span>
-      <span class="tag">Git</span>
-      <span class="tag">GitHub</span>
-      <span class="tag">Google Colab</span>
-      <span class="tag">PyTorch</span>
-      <span class="tag">NumPy</span>
+
+<section class="section" id="about">
+  <p class="section-label">01 / ACADEMIC PROFILE</p>
+  <h2 class="section-title">Academic Background</h2>
+
+  <div class="about-grid">
+
+    <div class="card">
+      <h3>About Me</h3>
+      <p>
+        I am a second-year Computer Engineering student
+        at Hankuk University of Foreign Studies (HUFS).
+        My academic interests include algorithm design,
+        artificial intelligence, and software engineering.
+        <br><br>
+        I focus on understanding fundamental computer
+        science concepts and applying them to practical
+        programming challenges. My goal is to develop
+        strong analytical and problem-solving skills.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Education</h3>
+      <ul class="info-list">
+        <li><strong>University:</strong> HUFS</li>
+        <li><strong>Department:</strong> Computer Engineering</li>
+        <li><strong>Academic Level:</strong> Undergraduate · Year 2</li>
+        <li><strong>Field:</strong> Computer Science & Engineering</li>
+        <li><strong>Location:</strong> South Korea</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="section" id="skills">
+  <p class="section-label">02 / TECHNICAL EXPERTISE</p>
+  <h2 class="section-title">Technical Skills</h2>
+
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <span class="number">01 — PROGRAMMING</span>
+      <h3>Programming</h3>
+      <p>
+        Developing programming fundamentals and
+        implementing problem-solving solutions.
+      </p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Basic Programming</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <span class="number">02 — COMPUTER SCIENCE</span>
+      <h3>Core Concepts</h3>
+      <p>
+        Understanding computational logic,
+        algorithm efficiency, and mathematical foundations.
+      </p>
+      <div class="tags">
+        <span class="tag">Data Structures</span>
+        <span class="tag">Algorithms</span>
+        <span class="tag">Big-O Analysis</span>
+        <span class="tag">Discrete Mathematics</span>
+        <span class="tag">Linear Algebra</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <span class="number">03 — DEVELOPMENT TOOLS</span>
+      <h3>Tools & Platforms</h3>
+      <p>
+        Using development environments and version
+        control tools for academic programming work.
+      </p>
+      <div class="tags">
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">Google Colab</span>
+        <span class="tag">HTML / CSS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="section" id="projects">
+  <p class="section-label">03 / SELECTED WORK</p>
+  <h2 class="section-title">Projects & Academic Work</h2>
+
+  <div class="project-grid">
+
+    <div class="project-card">
+      <div class="project-number">01</div>
+      <h3>MNIST Image Classification</h3>
+      <p>
+        Explored handwritten digit recognition using
+        the MNIST dataset. Studied image preprocessing,
+        classification concepts, and the fundamentals
+        of deep learning through Python-based coursework.
+      </p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">MNIST</span>
+        <span class="tag">Deep Learning</span>
+      </div>
+      <span class="status">Academic Coursework</span>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">02</div>
+      <h3>Algorithm Implementation</h3>
+      <p>
+        Studied and implemented fundamental sorting
+        algorithms, including insertion sort, quick sort,
+        merge sort, and heap sort. Analyzed computational
+        complexity and algorithm performance.
+      </p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Sorting</span>
+        <span class="tag">Big-O</span>
+      </div>
+      <span class="status">Academic Coursework</span>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">03</div>
+      <h3>Dynamic Programming</h3>
+      <p>
+        Investigated optimization problems using
+        dynamic programming. Practiced recurrence
+        relations, state transitions, and efficient
+        problem-solving strategies.
+      </p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Dynamic Programming</span>
+        <span class="tag">Algorithms</span>
+      </div>
+      <span class="status">Academic Coursework</span>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">04</div>
+      <h3>Personal Portfolio Website</h3>
+      <p>
+        Designed and deployed a personal portfolio
+        website using GitHub Pages. Applied HTML and CSS
+        to organize academic background, technical
+        interests, and project information.
+      </p>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">GitHub Pages</span>
+      </div>
+      <span class="status">Personal Project</span>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="section" id="journey">
+  <p class="section-label">04 / DEVELOPMENT JOURNEY</p>
+  <h2 class="section-title">Learning Journey</h2>
+
+  <div class="card">
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <h3>Computer Science Foundations</h3>
+        <p>
+          Building a foundation in programming,
+          discrete mathematics, and computational thinking.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Algorithms & Data Structures</h3>
+        <p>
+          Developing problem-solving abilities through
+          algorithm implementation, complexity analysis,
+          and optimization techniques.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Artificial Intelligence</h3>
+        <p>
+          Exploring machine learning and deep learning
+          concepts through academic projects and
+          practical programming exercises.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Future Development</h3>
+        <p>
+          Expanding technical expertise through
+          independent projects, advanced coursework,
+          and continuous exploration of emerging technologies.
+        </p>
+      </div>
+
     </div>
   </div>
-  <div class="content">
-    <h3>Computer Science</h3>
-    <div class="tags">
-      <span class="tag">Data Structures</span>
-      <span class="tag">Algorithms</span>
-      <span class="tag">Dynamic Programming</span>
-      <span class="tag">Discrete Mathematics</span>
-      <span class="tag">Linear Algebra</span>
-    </div>
+</section>
+
+
+<section class="section">
+  <p class="section-label">05 / FUTURE VISION</p>
+  <h2 class="section-title">Future Goals</h2>
+
+  <div class="goal-card">
+    <h3>From Fundamentals to Innovation.</h3>
+    <p>
+      My long-term objective is to become a software
+      engineer with strong foundations in computer science
+      and the ability to solve complex technical problems.
+      <br><br>
+      I aim to deepen my knowledge of algorithms,
+      artificial intelligence, and software development
+      while building meaningful projects that demonstrate
+      both technical understanding and practical skills.
+    </p>
   </div>
 </section>
 
-<section id="projects">
-  <h2>Academic Projects & Learning</h2>
-  <div class="content">
-    <h3>01. MNIST Image Classification</h3>
-    <p>
-      Studied image classification using the MNIST handwritten
-      digit dataset and fundamental deep learning concepts.
-    </p>
-    <p class="muted">Python · PyTorch · Deep Learning</p>
-  </div>
-  <div class="content">
-    <h3>02. Data Structures & Algorithms</h3>
-    <p>
-      Studied and implemented fundamental algorithms,
-      including sorting, recursion, and dynamic programming.
-    </p>
-    <p class="muted">Python · Algorithms · Big-O Analysis</p>
-  </div>
+
+<section class="section contact" id="contact">
+  <p class="section-label">06 / GET IN TOUCH</p>
+  <h2 class="section-title">Let's Connect.</h2>
+  <p>
+    Thank you for visiting my personal portfolio.
+    Feel free to explore my GitHub profile.
+  </p>
+  <a class="btn primary"
+     href="https://github.com/jeongbin050318-lgtm"
+     target="_blank">
+    Visit My GitHub →
+  </a>
 </section>
 
-<section id="contact">
-  <h2>Contact</h2>
-  <div class="content">
-    <p>Feel free to explore my GitHub profile.</p>
-    <a class="button"
-       href="https://github.com/jeongbin050318-lgtm"
-       target="_blank">
-      Visit My GitHub
-    </a>
-  </div>
-</section>
+</div>
+</main>
 
 <footer>
-  © 2026 Jeongbin Lee | Personal Portfolio
+  © 2026 Jeongbin Lee · Computer Engineering Student · HUFS
 </footer>
 
 </body>
