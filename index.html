@@ -1,3 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeongbin Lee | Portfolio</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #0b1120;
+      color: #e5e7eb;
+      font-family: Arial, sans-serif;
+      line-height: 1.7;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      background: #111827;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #263244;
+      z-index: 10;
+    }
+    header h2 { color: #60a5fa; }
+    nav a {
+      color: #d1d5db;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+    nav a:hover { color: #60a5fa; }
+    section { padding: 90px 10%; }
+    .hero {
+      min-height: 470px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero p { color: #60a5fa; }
+    h1 { font-size: 52px; margin: 10px 0; }
+    h2 { font-size: 30px; margin-bottom: 20px; }
+    .subtitle { color: #9ca3af; font-size: 19px; }
+    .button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 24px;
+      background: #2563eb;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      width: fit-content;
+    }
+    .content {
+      background: #111827;
+      border: 1px solid #263244;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 18px;
+    }
+    .content h3 { color: #60a5fa; margin-bottom: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      background: #1e3a5f;
+      color: #bfdbfe;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+    .muted { color: #9ca3af; }
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid #263244;
+      color: #9ca3af;
+    }
+    @media(max-width: 650px) {
+      header { flex-direction: column; gap: 10px; }
+      nav a { margin: 0 7px; }
+      h1 { font-size: 38px; }
+      section { padding: 65px 7%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>Jeongbin Lee</h2>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p>COMPUTER ENGINEERING STUDENT</p>
+  <h1>Hello, I'm Jeongbin Lee.</h1>
+  <div class="subtitle">
+    Undergraduate Student at Hankuk University of Foreign Studies
+  </div>
+  <p class="muted" style="margin-top:18px;">
+    Interested in Artificial Intelligence, Algorithms, and Software Development.
+  </p>
+  <a class="button" href="#about">Explore My Portfolio</a>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <div class="content">
+    <h3>Introduction</h3>
+    <p>
+      I am a second-year Computer Engineering student
+      at Hankuk University of Foreign Studies (HUFS).
+      I am interested in computer science, artificial intelligence,
+      and software engineering.
+    </p>
+    <p class="muted" style="margin-top:12px;">
+      I aim to strengthen my technical knowledge through
+      academic studies and practical programming projects.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Technical Skills</h2>
+  <div class="content">
+    <h3>Programming & Development</h3>
+    <div class="tags">
+      <span class="tag">Python</span>
+      <span class="tag">Git</span>
+      <span class="tag">GitHub</span>
+      <span class="tag">Google Colab</span>
+      <span class="tag">PyTorch</span>
+      <span class="tag">NumPy</span>
+    </div>
+  </div>
+  <div class="content">
+    <h3>Computer Science</h3>
+    <div class="tags">
+      <span class="tag">Data Structures</span>
+      <span class="tag">Algorithms</span>
+      <span class="tag">Dynamic Programming</span>
+      <span class="tag">Discrete Mathematics</span>
+      <span class="tag">Linear Algebra</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Academic Projects & Learning</h2>
+  <div class="content">
+    <h3>01. MNIST Image Classification</h3>
+    <p>
+      Studied image classification using the MNIST handwritten
+      digit dataset and fundamental deep learning concepts.
+    </p>
+    <p class="muted">Python · PyTorch · Deep Learning</p>
+  </div>
+  <div class="content">
+    <h3>02. Data Structures & Algorithms</h3>
+    <p>
+      Studied and implemented fundamental algorithms,
+      including sorting, recursion, and dynamic programming.
+    </p>
+    <p class="muted">Python · Algorithms · Big-O Analysis</p>
   </div>
 </section>
 
